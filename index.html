@@ -181,7 +181,7 @@
     .auth-gate {
   position: fixed;
   inset: 0;
-  z-index: 9500;
+  z-index: 10000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -329,7 +329,7 @@
 </head>
 <body>
 
-  <div id="splash">
+  <div id="splash" class="hide">
     <div class="photo-layer"></div>
     <div class="mist-layer"></div>
     <div class="border-frame"></div>
@@ -403,6 +403,7 @@
     const passInput = document.getElementById("auth-password");
     const modal = document.getElementById("auth-modal");
     const closeBtn = document.getElementById("auth-modal-close");
+    const splash = document.getElementById("splash");
 
     if (!gate || !form || !passInput || !modal || !closeBtn) return;
 
@@ -416,6 +417,9 @@
         gate.classList.add("unlocked");
         gate.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
+        if (splash) {
+          splash.classList.remove("hide");
+        }
       } else {
         modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
@@ -429,7 +433,7 @@
       passInput.focus();
     });
   })();
-  </script>
+</script>
   
 </body>
 </html>
