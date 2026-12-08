@@ -324,6 +324,95 @@
   padding: 8px 20px;
   font-size: 12px;
 }
+      .tg-fab {
+    position: fixed;
+    left: 26px;
+    bottom: 22px;
+    z-index: 10002;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(5, 10, 13, 0.72);
+    border: 1px solid rgba(239, 226, 198, 0.35);
+    color: #f5e8cc;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 8px 13px;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .tg-fab:hover {
+    background: rgba(239, 226, 198, 0.14);
+    border-color: rgba(239, 226, 198, 0.7);
+  }
+
+  .tg-fab-symbol {
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+
+  .tg-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10003;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.75);
+  }
+
+  .tg-modal.open {
+    display: flex;
+  }
+
+  .tg-modal-box {
+    width: 100%;
+    max-width: 340px;
+    padding: 24px 20px;
+    background: #0b0e11;
+    border: 1px solid rgba(239, 226, 198, 0.35);
+    text-align: center;
+    color: #efe2c6;
+  }
+
+  .tg-modal-title {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .tg-modal-sub {
+    font-size: 13px;
+    opacity: 0.78;
+    margin-bottom: 18px;
+    line-height: 1.45;
+  }
+
+  .tg-modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .tg-link-btn {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid rgba(239, 226, 198, 0.55);
+    color: #f5e8cc;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .tg-link-btn:hover {
+    background: rgba(239, 226, 198, 0.14);
+  }
     
   </style>
 </head>
@@ -346,7 +435,7 @@
   <main id="site-body">
     <div class="card">
       <h2>SCHLEIER</h2>
-      <p>Заставка открыта. Дальше сюда добавим оглавление, главы и персонажей.</p>
+      <p>Добро пожаловать, Одри! </p>
       <button class="again" id="againBtn" type="button">Показать заставку снова</button>
     </div>
   </main>
@@ -434,6 +523,54 @@
     });
   })();
 </script>
-  
+  <button type="button" id="tg-trigger" class="tg-fab" aria-label="Telegram канал автора">
+  <span class="tg-fab-symbol" aria-hidden="true">✈</span>
+  <span>TG</span>
+</button>
+
+<div id="tg-modal" class="tg-modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="tg-modal-box">
+    <p class="tg-modal-title">Канал автора</p>
+    <p class="tg-modal-sub">Забыли пароль? Ткните.</p>
+    <div class="tg-modal-actions">
+      <a
+        href="https://t.me/morissetella"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="tg-link-btn"
+      >Перейти</a>
+      <button type="button" id="tg-modal-close" class="auth-btn auth-btn-secondary">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const tgBtn = document.getElementById("tg-trigger");
+    const tgModal = document.getElementById("tg-modal");
+    const tgClose = document.getElementById("tg-modal-close");
+
+    if (!tgBtn || !tgModal || !tgClose) return;
+
+    function openTgModal() {
+      tgModal.classList.add("open");
+      tgModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeTgModal() {
+      tgModal.classList.remove("open");
+      tgModal.setAttribute("aria-hidden", "true");
+    }
+
+    tgBtn.addEventListener("click", openTgModal);
+    tgClose.addEventListener("click", closeTgModal);
+    tgModal.addEventListener("click", function (e) {
+      if (e.target === tgModal) {
+        closeTgModal();
+      }
+    });
+  })();
+</script>
+
 </body>
 </html>
