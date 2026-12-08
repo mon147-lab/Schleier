@@ -186,10 +186,23 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background:
-    linear-gradient(rgba(5, 8, 10, 0.72), rgba(5, 8, 10, 0.84)),
-    url("auth-bg.png") center / cover no-repeat;
+  background-color: #050a0d;
+  background-image:
+    linear-gradient(rgba(5, 8, 10, 0.35), rgba(5, 8, 10, 0.58)),
+    url("auth-bg.png");
+  background-position: center 22%;
+  background-size: cover;
+  background-repeat: no-repeat;
   transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+@media (max-width: 768px) {
+  .auth-gate {
+    background-position: 60% 20%;
+    background-image:
+      linear-gradient(rgba(5, 8, 10, 0.28), rgba(5, 8, 10, 0.52)),
+      url("auth-bg.png");
+  }
 }
 
 .auth-gate.unlocked {
