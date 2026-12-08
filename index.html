@@ -178,6 +178,140 @@
       padding: 10px 20px;
       cursor: pointer;
     }
+    .auth-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    linear-gradient(rgba(5, 8, 10, 0.72), rgba(5, 8, 10, 0.84)),
+    url("auth-bg.png") center / cover no-repeat;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.auth-gate.unlocked {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 360px;
+  padding: 28px 24px;
+  background: rgba(10, 13, 16, 0.82);
+  border: 1px solid rgba(239, 226, 198, 0.3);
+  backdrop-filter: blur(4px);
+  text-align: center;
+  color: #efe2c6;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.auth-label {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.68;
+  margin-bottom: 8px;
+}
+
+.auth-user {
+  font-size: 26px;
+  letter-spacing: 0.06em;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(239, 226, 198, 0.18);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-pass-label {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+  text-align: left;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 11px 14px;
+  background: rgba(5, 8, 10, 0.75);
+  border: 1px solid rgba(239, 226, 198, 0.32);
+  color: #efe2c6;
+  font-size: 16px;
+  outline: none;
+}
+
+.auth-input:focus {
+  border-color: rgba(239, 226, 198, 0.8);
+}
+
+.auth-btn {
+  margin-top: 6px;
+  padding: 11px 18px;
+  background: rgba(10, 13, 16, 0.6);
+  border: 1px solid rgba(239, 226, 198, 0.45);
+  color: #efe2c6;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.auth-btn:hover {
+  background: rgba(239, 226, 198, 0.14);
+}
+
+.auth-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9900;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.auth-modal.open {
+  display: flex;
+}
+
+.auth-modal-box {
+  width: 100%;
+  max-width: 340px;
+  padding: 24px 20px;
+  background: #0b0e11;
+  border: 1px solid rgba(239, 226, 198, 0.35);
+  text-align: center;
+  color: #efe2c6;
+}
+
+.auth-modal-title {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.auth-modal-sub {
+  font-size: 12px;
+  opacity: 0.75;
+  margin-bottom: 18px;
+}
+
+.auth-btn-secondary {
+  margin-top: 0;
+  padding: 8px 20px;
+  font-size: 12px;
+}
+    
   </style>
 </head>
 <body>
@@ -203,7 +337,33 @@
       <button class="again" id="againBtn" type="button">Показать заставку снова</button>
     </div>
   </main>
+<div id="auth-gate" class="auth-gate" aria-hidden="false">
+  <div class="auth-card">
+    <div class="auth-label">Доступ к архиву</div>
+    <div class="auth-user">Audrey M.</div>
 
+    <form id="auth-form" class="auth-form" autocomplete="off">
+      <label for="auth-password" class="auth-pass-label">Пароль</label>
+      <input
+        id="auth-password"
+        type="password"
+        class="auth-input"
+        placeholder="Введите пароль"
+        required
+      />
+      <button type="submit" class="auth-btn">Войти</button>
+    </form>
+  </div>
+</div>
+
+<div id="auth-modal" class="auth-modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="auth-modal-box">
+    <p class="auth-modal-title">Похоже пользователь не найден.</p>
+    <p class="auth-modal-sub">(прочтите роман внимательнее и попробуйте снова)</p>
+    <button type="button" id="auth-modal-close" class="auth-btn auth-btn-secondary">Ок</button>
+  </div>
+</div>
+  
   <script>
     const splash = document.getElementById('splash');
     const skipBtn = document.getElementById('skipBtn');
@@ -222,5 +382,41 @@
       splash.classList.remove('hide');
     });
   </script>
+  <script>
+  (function () {
+    const CORRECT_PASS = "1914";
+    const gate = document.getElementById("auth-gate");
+    const form = document.getElementById("auth-form");
+    const passInput = document.getElementById("auth-password");
+    const modal = document.getElementById("auth-modal");
+    const closeBtn = document.getElementById("auth-modal-close");
+
+    if (!gate || !form || !passInput || !modal || !closeBtn) return;
+
+    document.body.style.overflow = "hidden";
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const entered = passInput.value.trim();
+
+      if (entered === CORRECT_PASS) {
+        gate.classList.add("unlocked");
+        gate.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      } else {
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        passInput.value = "";
+      }
+    });
+
+    closeBtn.addEventListener("click", function () {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      passInput.focus();
+    });
+  })();
+  </script>
+  
 </body>
 </html>
