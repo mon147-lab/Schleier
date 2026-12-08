@@ -413,7 +413,254 @@
   .tg-link-btn:hover {
     background: rgba(239, 226, 198, 0.14);
   }
-    
+        #site-body {
+      min-height: 100vh;
+      padding: 36px 24px 80px;
+      background: radial-gradient(circle at top, #0d1a20 0%, #050a0d 75%);
+      color: #efe2c6;
+    }
+
+    .archive-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .archive-header {
+      text-align: center;
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid rgba(239, 226, 198, 0.2);
+    }
+
+    .archive-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      letter-spacing: 0.36em;
+      padding-left: 0.36em;
+      color: #f5e8cc;
+      font-weight: 600;
+    }
+
+    .archive-grid {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr) 260px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .archive-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .side-panel,
+    .center-confession {
+      background: rgba(8, 14, 18, 0.86);
+      border: 1px solid rgba(239, 226, 198, 0.22);
+      padding: 22px 20px;
+    }
+
+    .panel-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #c8b693;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(239, 226, 198, 0.14);
+    }
+
+    .tab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .nav-tab {
+      text-align: left;
+      background: rgba(5, 10, 13, 0.65);
+      border: 1px solid rgba(239, 226, 198, 0.22);
+      color: #efe2c6;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-tab:hover,
+    .nav-tab.active {
+      background: rgba(239, 226, 198, 0.14);
+      border-color: rgba(239, 226, 198, 0.65);
+      color: #f5e8cc;
+    }
+
+    .showcase-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .showcase-card {
+      padding: 12px;
+      border: 1px solid rgba(239, 226, 198, 0.16);
+      background: rgba(5, 10, 13, 0.55);
+    }
+
+    .showcase-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      color: #f5e8cc;
+      margin-bottom: 6px;
+    }
+
+    .showcase-card p {
+      font-size: 0.98rem;
+      line-height: 1.45;
+      color: rgba(239, 226, 198, 0.8);
+      margin-bottom: 10px;
+    }
+
+    .showcase-link {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #f5e8cc;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(239, 226, 198, 0.45);
+      padding-bottom: 2px;
+    }
+
+    .confession-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #c8b693;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .confession-text p {
+      font-size: 1.18rem;
+      line-height: 1.75;
+      color: rgba(239, 226, 198, 0.9);
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .confession-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .memory-trigger-btn {
+      width: 100%;
+      padding: 11px 14px;
+      background: rgba(10, 13, 16, 0.75);
+      border: 1px solid rgba(239, 226, 198, 0.45);
+      color: #f5e8cc;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .memory-trigger-btn:hover {
+      background: rgba(239, 226, 198, 0.14);
+    }
+
+    .memory-hint {
+      margin-top: 12px;
+      font-size: 0.96rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: rgba(239, 226, 198, 0.68);
+    }
+
+    .story-dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10004;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.82);
+    }
+
+    .story-dialog-backdrop.open {
+      display: flex;
+    }
+
+    .story-dialog-box {
+      width: 100%;
+      max-width: 440px;
+      padding: 26px 22px;
+      background: #0b0e11;
+      border: 1px solid rgba(239, 226, 198, 0.38);
+      color: #efe2c6;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .story-dialog-msg {
+      font-size: 1.18rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      color: #f5e8cc;
+    }
+
+    .codeword-input {
+      width: 100%;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      background: rgba(5, 8, 10, 0.85);
+      border: 1px solid rgba(239, 226, 198, 0.35);
+      color: #efe2c6;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+    }
+
+    .codeword-error {
+      min-height: 20px;
+      font-size: 0.92rem;
+      color: #d98a7c;
+      margin-bottom: 12px;
+    }
+
+    .photo-reveal-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border: 1px solid rgba(239, 226, 198, 0.3);
+      margin-bottom: 14px;
+    }
+
+    .broken-date-caption {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      color: #c8b693;
+      margin-bottom: 18px;
+    }
+
+    .dialog-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
@@ -432,13 +679,55 @@
     <button class="skip" id="skipBtn" type="button">Продолжить</button>
   </div>
 
-  <main id="site-body">
-    <div class="card">
-      <h2>SCHLEIER</h2>
-      <p>Добро пожаловать, Одри! </p>
-      <button class="again" id="againBtn" type="button">Показать заставку снова</button>
+    <main id="site-body">
+    <div class="archive-shell">
+      <header class="archive-header">
+        <h2>SCHLEIER</h2>
+      </header>
+
+      <div class="archive-grid">
+        <aside class="side-panel" aria-label="Навигация по архиву">
+          <div class="panel-title">Разделы</div>
+          <div class="tab-list" role="tablist">
+            <button type="button" class="nav-tab active" data-tab="chapters" role="tab" aria-selected="true">Главы</button>
+            <button type="button" class="nav-tab" data-tab="dossiers" role="tab" aria-selected="false">Досье</button>
+            <button type="button" class="nav-tab" data-tab="fragments" role="tab" aria-selected="false">Фрагменты</button>
+          </div>
+          <div id="showcase-content" class="showcase-cards"></div>
+        </aside>
+
+        <section class="center-confession" aria-label="Исповедь Одри">
+          <div class="confession-heading">Письма, которые некому отправить</div>
+          <div class="confession-text">
+            <p>
+              Простите меня — все, кого я оставила в тени своего выбора. Простите родители, которым я не сумела объяснить, как легко бывает переступить черту, когда кажется, что рядом есть хоть одно живое тепло среди чужого холода. Простите те, кто был рядом в «Вуали» и верил, что мы держимся одной нити, пока я тайком прятала другую.
+            </p>
+            <p>
+              Но сильнее всего я прошу прощения у тебя, моя девочка. Я знаю, что ты не напишешь и не позвонишь — годы молчания стали для тебя броней с тех пор, как ты узнала правду о своём отце: что он ушёл в самые последние дни войны на стороне тех, чьё имя навсегда выжжено позором, и что я всё равно родила тебя от него, не отрекшись ни от любви, ни от этой запретной связи.
+            </p>
+            <p>
+              Я не жду твоего прощения при жизни и знаю, что ты переступишь порог лишь тогда, когда меня уже не будет — чтобы прийти на похороны. Пусть хотя бы в этих строках останется правда без прикрас: я любила тебя слишком отчаянно, чтобы предать даже ценой собственного имени.
+            </p>
+          </div>
+        </section>
+
+        <aside class="side-panel" aria-label="Память и архив">
+          <div class="panel-title">Голоса и память</div>
+          <button type="button" id="open-memory-chain" class="memory-trigger-btn">
+            Открыть диалог памяти
+          </button>
+          <p class="memory-hint">
+            Внутри хранятся вопросы о прошлом, выборе и один скрытый ключ.
+          </p>
+        </aside>
+      </div>
     </div>
   </main>
+
+  <div id="story-dialog" class="story-dialog-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div id="story-dialog-box" class="story-dialog-box"></div>
+  </div>
+
 <div id="auth-gate" class="auth-gate" aria-hidden="false">
   <div class="auth-card">
     <div class="auth-label">Доступ к архиву</div>
@@ -571,6 +860,188 @@
     });
   })();
 </script>
+<script>
+  (function () {
+    const TAB_DATA = {
+      chapters: [
+        {
+          title: "Глава I. Тень на пороге",
+          desc: "Первые трещины в привычном мире и выбор, который нельзя отменить.",
+          url: "https://ficbook.net/",
+          linkText: "Читать на Фикбуке"
+        },
+        {
+          title: "Глава II. Под чужим небом",
+          desc: "Запретная близость и молчание, в котором рождается новая тайна.",
+          url: "https://ficbook.net/",
+          linkText: "Читать на Фикбуке"
+        }
+      ],
+      dossiers: [
+        {
+          title: "Одри",
+          desc: "Женщина между долгом, запретным чувством и материнской виной.",
+          url: "https://ficbook.net/",
+          linkText: "Карточка на Фикбуке"
+        },
+        {
+          title: "Дочь",
+          desc: "Годы отчуждения после правды об отце и обещание прийти лишь в финале.",
+          url: "https://ficbook.net/",
+          linkText: "Подробнее на Фикбуке"
+        }
+      ],
+      fragments: [
+        {
+          title: "Архивная заметка № 04",
+          desc: "Обрывки писем и дат, которые не сходятся ни в одном календаре.",
+          url: "https://ficbook.net/",
+          linkText: "Открыть на Фикбуке"
+        }
+      ]
+    };
 
+    const tabs = document.querySelectorAll(".nav-tab");
+    const showcase = document.getElementById("showcase-content");
+
+    function renderTab(tabKey) {
+      if (!showcase) return;
+      const items = TAB_DATA[tabKey] || [];
+      showcase.innerHTML = items
+        .map(
+          (item) => `
+            <article class="showcase-card">
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="showcase-link">${item.linkText}</a>
+            </article>
+          `
+        )
+        .join("");
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", function () {
+        tabs.forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        this.classList.add("active");
+        this.setAttribute("aria-selected", "true");
+        renderTab(this.dataset.tab);
+      });
+    });
+
+    renderTab("chapters");
+
+    const steps = [
+      "Вы уверены, что хотите вспомнить прошлое?",
+      "Уверена ли она, что вообще правильно поступила и хочет продолжить?",
+      "На чьей стороне она была на самом деле?",
+      "Пора жить настоящим — хватит скорбеть о человеке, который этого не заслуживал."
+    ];
+
+    const openChainBtn = document.getElementById("open-memory-chain");
+    const dialogBackdrop = document.getElementById("story-dialog");
+    const dialogBox = document.getElementById("story-dialog-box");
+
+    let stepIndex = 0;
+
+    function closeStoryDialog() {
+      if (!dialogBackdrop) return;
+      dialogBackdrop.classList.remove("open");
+      dialogBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function renderStep() {
+      if (!dialogBox) return;
+      if (stepIndex < steps.length) {
+        dialogBox.innerHTML = `
+          <p class="story-dialog-msg">${steps[stepIndex]}</p>
+          <div class="dialog-actions">
+            <button type="button" id="next-dialog-btn" class="auth-btn auth-btn-secondary">Далее</button>
+            <button type="button" id="close-dialog-btn" class="auth-btn auth-btn-secondary">Закрыть</button>
+          </div>
+        `;
+        document.getElementById("next-dialog-btn").addEventListener("click", function () {
+          stepIndex += 1;
+          renderStep();
+        });
+        document.getElementById("close-dialog-btn").addEventListener("click", closeStoryDialog);
+      } else {
+        renderCodewordPrompt();
+      }
+    }
+
+    function renderCodewordPrompt() {
+      if (!dialogBox) return;
+      dialogBox.innerHTML = `
+        <p class="story-dialog-msg">Введите кодовое слово, чтобы открыть скрытый снимок.</p>
+        <input
+          type="text"
+          id="codeword-input"
+          class="codeword-input"
+          placeholder="Кодовое слово"
+          autocomplete="off"
+        />
+        <div id="codeword-error" class="codeword-error"></div>
+        <div class="dialog-actions">
+          <button type="button" id="submit-codeword-btn" class="auth-btn auth-btn-secondary">Открыть</button>
+          <button type="button" id="close-dialog-btn" class="auth-btn auth-btn-secondary">Закрыть</button>
+        </div>
+      `;
+
+      const input = document.getElementById("codeword-input");
+      const errorEl = document.getElementById("codeword-error");
+
+      function checkWord() {
+        const val = input.value.trim().toLowerCase();
+        if (val === "воробей") {
+          renderSecretPhoto();
+        } else {
+          errorEl.textContent = "Неверное слово. Попробуйте ещё раз.";
+        }
+      }
+
+      document.getElementById("submit-codeword-btn").addEventListener("click", checkWord);
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          checkWord();
+        }
+      });
+      document.getElementById("close-dialog-btn").addEventListener("click", closeStoryDialog);
+      input.focus();
+    }
+
+    function renderSecretPhoto() {
+      if (!dialogBox) return;
+      dialogBox.innerHTML = `
+        <img src="auth-bg.jpg" alt="Совместный снимок" class="photo-reveal-img" />
+        <p class="broken-date-caption">[ ?? . ?? . 194? — ДАТА ПОВРЕЖДЕНА ]</p>
+        <div class="dialog-actions">
+          <button type="button" id="close-dialog-btn" class="auth-btn auth-btn-secondary">Закрыть</button>
+        </div>
+      `;
+      document.getElementById("close-dialog-btn").addEventListener("click", closeStoryDialog);
+    }
+
+    if (openChainBtn && dialogBackdrop) {
+      openChainBtn.addEventListener("click", function () {
+        stepIndex = 0;
+        dialogBackdrop.classList.add("open");
+        dialogBackdrop.setAttribute("aria-hidden", "false");
+        renderStep();
+      });
+
+      dialogBackdrop.addEventListener("click", function (e) {
+        if (e.target === dialogBackdrop) {
+          closeStoryDialog();
+        }
+      });
+    }
+  })();
+</script>
+  
 </body>
 </html>
