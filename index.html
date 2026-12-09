@@ -739,7 +739,25 @@
       color: rgba(239, 226, 198, 0.45);
       padding-left: 6px;
     }
+    .msg-bubble.incoming {
+      align-self: flex-start;
+      background: rgba(14, 24, 29, 0.92);
+      border-color: rgba(200, 182, 147, 0.34);
+    }
 
+    .msg-bubble.incoming .msg-meta {
+      justify-content: flex-start;
+    }
+
+    .msg-sender {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #c8b693;
+      margin-bottom: 5px;
+    }
+    
   </style>
 </head>
 <body>
@@ -826,7 +844,33 @@
               <span>· прочитано</span>
             </div>
           </div>
+          <div class="msg-bubble incoming">
+            <div class="msg-sender">Беатрис</div>
+            <p class="msg-text">Я долго не могла поверить, что это действительно записи Одри. Столько лет без вести и вдруг вся её жизнь перед глазами.</p>
+            <div class="msg-meta">
+              <span>21:42</span>
+              <span>доставлено</span>
+            </div>
+          </div>
 
+          <div class="msg-bubble incoming">
+            <div class="msg-sender">Беатрис</div>
+            <p class="msg-text">Если дело дойдёт до издания, я не стану приукрашивать её выбор. Но её историю нужно дочитать до конца, пусть даже так поздно.</p>
+            <div class="msg-meta">
+              <span>19:15</span>
+              <span>доставлено</span>
+            </div>
+          </div>
+
+          <div class="msg-bubble incoming">
+            <div class="msg-sender">Беатрис</div>
+            <p class="msg-text">Часть страниц почти не разобрать, но смысл ясен: она до последнего боялась, что ты узнаешь правду слишком больно. Часть я допишу сама, если есть ещё что-то, что я не знаю, но ты хотела бы поделиться, мы можем встретиться в следующий раз. Личные вещи без твоего разрешения публиковать не намерена.</p>
+            <div class="msg-meta">
+              <span>10:20</span>
+              <span>доставлено</span>
+            </div>
+          </div>
+          
           <div class="chat-date-divider">02.18.1995</div>
           <div class="msg-bubble">
             <p class="msg-text">Передам через вашу подругу.</p>
