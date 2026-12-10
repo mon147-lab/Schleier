@@ -1018,90 +1018,10 @@
         filter: none;
       }
     }
-    .vault-trash-icon {
-      border-style: dashed;
-      background: linear-gradient(180deg, rgba(45, 14, 18, 0.45), rgba(10, 8, 9, 0.92));
-    }
-    .vault-trash-icon::before {
-      width: 28px;
-      left: 7px;
-      border-style: dashed;
-    }
-
-    .vault-trash-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(184, 74, 74, 0.18);
-    }
-
-    .vault-action-btn {
-      background: rgba(24, 12, 14, 0.8);
-      border: 1px solid rgba(184, 74, 74, 0.35);
-      color: #d9c5c5;
-      font-family: 'Cinzel', serif;
-      font-size: 0.66rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 6px 10px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .vault-action-btn:hover,
-    .vault-action-btn.is-active {
-      border-color: #c96868;
-      background: rgba(92, 28, 34, 0.45);
-      color: #fff0f0;
-    }
-
-    .vault-redacted-note {
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      background: rgba(20, 10, 12, 0.75);
-      border-left: 2px solid rgba(184, 74, 74, 0.55);
-      font-size: 0.9rem;
-      color: #b89f9f;
-    }
-
-    .vault-modal-body.is-trash-clearing {
-      animation: vaultTrashShift 0.5s steps(3, end);
-      filter: contrast(1.2) brightness(0.9);
-    }
-
-    @keyframes vaultTrashShift {
-      0% {
-        transform: translateX(-3px);
-        opacity: 0.75;
-      }
-      35% {
-        transform: translateX(3px);
-        opacity: 0.45;
-      }
-      70% {
-        transform: translateX(-2px);
-        opacity: 0.85;
-      }
-      100% {
-        transform: translateX(0);
-        opacity: 1;
-      }
-    }
-
-    .vault-trash-status {
-      font-family: 'Cinzel', serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: #c96868;
-      margin-bottom: 10px;
-    }
 
 
 
-</style>
+  </style>
 </head>
 <body>
 
@@ -1215,7 +1135,7 @@
             </div>
           </div>
 
-    <div class="chat-date-divider">04.03.1995</div>
+          <div class="chat-date-divider">04.03.1995</div>
           <div class="msg-bubble">
             <p class="msg-text">Прочитала ваши письма, Беа. Перед публикацией, если всё же это кто-то возьмёт, отправьте мне черновой вариант. Не заменяйте всё же в нём имена, надеюсь у вас получится растолковать мамин страшный почерк... </p>
             <div class="msg-meta">
@@ -1232,7 +1152,6 @@
               <span>доставлено</span>
             </div>
           </div>
-          
           <div class="chat-date-divider">03.01.1997</div>
           <div class="msg-bubble">
             <p class="msg-text">Спасибо за помощь мне и в какой-то мере маме. Знаю, это выйдет под именем скандального романа, и возможно этого добивалась мама... Мне нужно уйти на какое-то время и переосмыслить текст. Всё ещё хочу верить, что с этим мужчиной меня ничего не связывает, потому что каждое его упоминание не приносило ничего, кроме боли моей матери.</p>
@@ -1272,13 +1191,6 @@
             <span class="vault-folder-icon"></span>
             <span class="vault-folder-name">Без подписи</span>
             <span class="vault-folder-meta">личный конверт</span>
-          </button>
-
-          <button type="button" class="vault-folder-item vault-trash-item" data-folder="trash-bin">
-            <span class="vault-folder-icon vault-trash-icon"></span>
-            <span class="vault-folder-name">Корзина</span>
-            <span class="vault-folder-meta" id="trash-meta-label">3 удалённых фрагмента</span>
-
           </button>
         </div>
       </section>
@@ -1326,7 +1238,8 @@
       <button type="button" id="auth-modal-close" class="auth-btn auth-btn-secondary">Ок</button>
     </div>
   </div>
-<button type="button" id="tg-trigger" class="tg-fab" aria-label="Telegram канал автора">
+
+  <button type="button" id="tg-trigger" class="tg-fab" aria-label="Telegram канал автора">
     <span class="tg-fab-symbol" aria-hidden="true">✈</span>
     <span>TG</span>
   </button>
@@ -1383,7 +1296,6 @@
       if (!gate || !form || !passInput || !modal || !closeBtn) return;
 
       document.body.style.overflow = "hidden";
-
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         const entered = passInput.value.trim();
@@ -1401,7 +1313,8 @@
           passInput.value = "";
         }
       });
-closeBtn.addEventListener("click", function () {
+
+     closeBtn.addEventListener("click", function () {
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
         passInput.focus();
@@ -1494,7 +1407,8 @@ closeBtn.addEventListener("click", function () {
           )
           .join("");
       }
-tabs.forEach((tab) => {
+
+            tabs.forEach((tab) => {
         tab.addEventListener("click", function () {
           tabs.forEach((t) => {
             t.classList.remove("active");
@@ -1547,7 +1461,7 @@ tabs.forEach((tab) => {
         }
       }
 
-function renderCodewordPrompt() {
+     function renderCodewordPrompt() {
         if (!dialogBox) return;
         dialogBox.innerHTML = `
           <p class="story-dialog-msg">Введите кодовое слово, чтобы открыть скрытый снимок.</p>
@@ -1622,10 +1536,9 @@ function renderCodewordPrompt() {
       const backBtn = document.getElementById("back-to-archive-btn");
       const archiveGrid = document.querySelector(".archive-main-grid");
       const chatView = document.getElementById("daughter-chat-view");
-
       if (!toggleBtn || !backBtn || !archiveGrid || !chatView) return;
 
-function showChat() {
+      function showChat() {
         archiveGrid.classList.add("hidden");
         chatView.classList.add("active");
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1698,11 +1611,6 @@ function showChat() {
           title: "Без подписи · Личный конверт",
           html: "<p>Неотправленная записка, сложенная вчетверо.</p><p>Никаких имён — только одна строчка: <em>«Я не прошу оправдать мой выбор. Просто не позволяй им переписать то, что было между нами на самом деле».</em></p>"
         }
-                "trash-bin": {
-          title: "Корзина · Вычеркнутые и удалённые фрагменты",
-          isTrash: true
-        }
-
       };
 
       titleTrigger.addEventListener("click", function () {
@@ -1715,123 +1623,12 @@ function showChat() {
           runModeSwitch(false);
         });
       }
-      const trashMetaLabel = document.getElementById("trash-meta-label");
-      const trashEntries = [
-        {
-          label: "Фрагмент 01 · Вычеркнуто",
-          deletedText: "<em>[Фрагмент помечен как удалённый: строка о встрече у моста и переданном конверте.]</em>",
-          restoredHtml: "<p class=\"vault-redacted-note\"><strong>Восстановлено из корзины:</strong> черновая вставка, не вошедшая в основную главу.</p><p>«Я не стала оставлять этот абзац в рукописи — слишком многое выдавало, кто именно предупредил нас о проверке».</p>"
-        },
-        {
-          label: "Фрагмент 02 · Черновик",
-          deletedText: "<em>[Фрагмент помечен как удалённый: записка без даты на обороте письма.]</em>",
-          restoredHtml: "<p class=\"vault-redacted-note\"><strong>Восстановлено из корзины:</strong> обрывок записки.</p><p>«Если ты читаешь это, значит, я уже решила уехать, не дожидаясь утра».</p>"
-        },
-        {
-          label: "Фрагмент 03 · Архивный след",
-          deletedText: "<em>[Фрагмент помечен как удалённый: приписка на полях.]</em>",
-          restoredHtml: "<p class=\"vault-redacted-note\"><strong>Восстановлено из корзины:</strong> приписка на полях.</p><p>«Не верь тем, кто говорит, будто всё случилось случайно».</p>"
-        }
-      ];
-
-      function renderTrashView() {
-        let activeIndex = 0;
-        let restoredMap = {};
-        let cleared = false;
-        let clearTimer = null;
-
-        function draw() {
-          if (cleared) {
-            modalBody.innerHTML =
-              "<div class=\"vault-redacted-note\">" +
-                "<div class=\"vault-trash-status\">КОРЗИНА ОЧИЩЕНА · ЛОКАЛЬНАЯ КОПИЯ СОХРАНЕНА</div>" +
-                "<p>Содержимое скрыто в текущем просмотре. Фрагменты можно вернуть в любой момент.</p>" +
-              "</div>" +
-              "<button type=\"button\" class=\"vault-action-btn\" id=\"trash-restore-all\">Вернуть фрагменты</button>";
-            const restoreAllBtn = document.getElementById("trash-restore-all");
-            if (restoreAllBtn) {
-              restoreAllBtn.addEventListener("click", function () {
-                cleared = false;
-                if (trashMetaLabel) trashMetaLabel.textContent = "3 удалённых фрагмента";
-                draw();
-              });
-            }
-            return;
-          }
-const current = trashEntries[activeIndex];
-          const isRestored = Boolean(restoredMap[activeIndex]);
-
-          const tabsHtml = trashEntries
-            .map(function (entry, idx) {
-              const activeCls = idx === activeIndex ? "is-active" : "";
-              return "<button type=\"button\" class=\"vault-action-btn " + activeCls + "\" data-trash-idx=\"" + idx + "\">#" + (idx + 1) + "</button>";
-            })
-            .join("");
-
-          const contentHtml = isRestored
-            ? current.restoredHtml
-            : "<p class=\"vault-redacted-note\">" + current.deletedText + "</p>" +
-              "<p>Файл перемещён в корзину. Нажмите «Восстановить», чтобы прочитать скрытый текст.</p>";
-
-          modalBody.innerHTML =
-            "<div class=\"vault-trash-controls\">" +
-              tabsHtml +
-              "<button type=\"button\" class=\"vault-action-btn\" id=\"trash-toggle-restore\">" + (isRestored ? "Скрыть снова" : "Восстановить") + "</button>" +
-              "<button type=\"button\" class=\"vault-action-btn\" id=\"trash-clear-btn\">Очистить</button>" +
-            "</div>" +
-            "<div id=\"trash-entry-content\">" + contentHtml + "</div>";
-
-          modalBody.querySelectorAll("[data-trash-idx]").forEach(function (tBtn) {
-            tBtn.addEventListener("click", function () {
-              activeIndex = Number(tBtn.getAttribute("data-trash-idx"));
-              draw();
-            });
-          });
-
-          const toggleBtn = document.getElementById("trash-toggle-restore");
-          if (toggleBtn) {
-            toggleBtn.addEventListener("click", function () {
-              restoredMap[activeIndex] = !restoredMap[activeIndex];
-              draw();
-            });
-          }
-
-          const clearBtn = document.getElementById("trash-clear-btn");
-          if (clearBtn) {
-            clearBtn.addEventListener("click", function () {
-              if (clearTimer) clearTimeout(clearTimer);
-              modalBody.classList.remove("is-trash-clearing");
-              void modalBody.offsetWidth;
-              modalBody.classList.add("is-trash-clearing");
-
-              clearTimer = setTimeout(function () {
-                modalBody.classList.remove("is-trash-clearing");
-                cleared = true;
-                restoredMap = {};
-                if (trashMetaLabel) trashMetaLabel.textContent = "корзина очищена";
-                draw();
-              }, 500);
-            });
-          }
-        }
-
-
-        draw();
-      }
 
       folderButtons.forEach(function (btn) {
         btn.addEventListener("click", function () {
           const key = btn.getAttribute("data-folder");
           const item = folderFiles[key];
           if (!item) return;
-                    if (key === "trash-bin") {
-            if (trashMetaLabel) trashMetaLabel.textContent = "3 удалённых фрагмента";
-            modalTitle.textContent = item.title;
-            renderTrashView();
-            modal.classList.add("open");
-            modal.setAttribute("aria-hidden", "false");
-            return;
-                    }
           modalTitle.textContent = item.title;
           modalBody.innerHTML = item.html;
           modal.classList.add("open");
@@ -1853,12 +1650,4 @@ const current = trashEntries[activeIndex];
 
 </body>
 </html>
-
-
       
-
-
-
-
-
-    
